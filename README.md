@@ -18,6 +18,12 @@ content/
     marketing/     One folder per project
 ```
 
+## Headshot on the About page
+
+Upload the photo to `content/images/`, for example `headshot.jpg`, then set
+`"headshot": "headshot.jpg"` in `content/site.json`. A portrait (4:5) crop looks best.
+While it is empty, a placeholder box is shown.
+
 ## Editing on github.com (no software needed)
 
 - **Edit text:** open a `.json` file, click the pencil icon, edit, then **Commit changes**.

@@ -150,12 +150,23 @@ function youtubeId(url) {
   return m ? m[1] : null;
 }
 
+// "www.instagram.com/name" -> "https://www.instagram.com/name".
+// Without the protocol, browsers treat the link as a page on this site.
+function webUrl(value) {
+  const v = String(value || '').trim();
+  if (!v) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(v) || v.startsWith('/') || v.startsWith('#')) return v;
+  return 'https://' + v.replace(/^\/+/, '');
+}
+
 async function main() {
   console.log('Preparing content…');
   await fs.mkdir(OUT_PUBLIC, { recursive: true });
   await fs.mkdir(OUT_DATA, { recursive: true });
 
   const site = await readJson(path.join(CONTENT, 'site.json'), {});
+  site.instagram = webUrl(site.instagram);
+  site.linkedin = webUrl(site.linkedin);
   const covers = await buildCovers();
   const coverUrl = (name, where) => {
     if (!name) return '';
@@ -167,15 +178,17 @@ async function main() {
     return covers[name];
   };
 
+  site.headshot = coverUrl(site.headshot, 'site.json headshot');
+
   const stories = (await readJson(path.join(CONTENT, 'stories.json'), []))
-    .map((s, i) => ({ ...s, cover: coverUrl(s.cover, `stories.json item ${i + 1}`) }))
+    .map((s, i) => ({ ...s, url: webUrl(s.url), cover: coverUrl(s.cover, `stories.json item ${i + 1}`) }))
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
   const videos = (await readJson(path.join(CONTENT, 'videos.json'), [])).map((v, i) => {
     let cover = coverUrl(v.cover, `videos.json item ${i + 1}`);
     const yt = youtubeId(v.url);
     if (!cover && yt) cover = `https://img.youtube.com/vi/${yt}/maxresdefault.jpg`;
-    return { ...v, cover };
+    return { ...v, url: webUrl(v.url), cover };
   });
 
   const photos = await buildPhotos();

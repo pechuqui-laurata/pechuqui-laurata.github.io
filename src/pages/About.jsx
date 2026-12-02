@@ -9,13 +9,21 @@ export default function About() {
 
   return (
     <main className="container" style={{ paddingTop: 40, paddingBottom: 96 }}>
-      <h1 className="about-name">
-        {first}
-        <br />
-        {rest.join(' ')}
-      </h1>
-
-      {site.bio && <p className="about-bio">{site.bio}</p>}
+      <div className="about-head">
+        <h1 className="about-name">
+          {first}
+          <br />
+          {rest.join(' ')}
+        </h1>
+        <figure className="about-photo">
+          {site.headshot ? (
+            <img src={asset(site.headshot)} alt={`Portrait of ${site.name}`} />
+          ) : (
+            <div className="about-photo__placeholder" aria-hidden="true">Headshot</div>
+          )}
+        </figure>
+        {site.bio && <p className="about-bio">{site.bio}</p>}
+      </div>
 
       {(site.email || site.phone || site.instagram || site.linkedin || site.resume) && (
       <div className="contact">

@@ -368,9 +368,32 @@ button { font: inherit; }
   font-family: var(--display); font-weight: 900; text-transform: uppercase;
   font-size: clamp(80px, 17.5vw, 252px); line-height: .84; letter-spacing: -0.005em;
 }
+/* Desktop: name | photo on top, bio below. Mobile: name, bio, photo. */
+.about-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px;
+}
+.about-name { grid-column: 1; grid-row: 1; }
+.about-photo {
+  grid-column: 2; grid-row: 1; align-self: end;
+  width: clamp(200px, 24vw, 340px);
+  margin: 0; aspect-ratio: 4 / 5; border: var(--line); overflow: hidden;
+}
+.about-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-photo__placeholder {
+  display: flex; align-items: center; justify-content: center; height: 100%;
+  background: var(--tint); color: var(--blue);
+  font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: 28px; letter-spacing: .02em;
+}
 .about-bio {
   margin: 88px 0 0; max-width: 820px;
   font-size: clamp(20px, 2vw, 28px); line-height: 1.4; letter-spacing: -0.01em;
+}
+.about-head .about-bio { grid-column: 1 / -1; grid-row: 2; }
+@media (max-width: 860px) {
+  .about-head { grid-template-columns: minmax(0, 1fr); }
+  .about-head .about-bio { grid-column: 1; grid-row: 2; margin-top: 56px; }
+  .about-photo { grid-column: 1; grid-row: 3; width: 100%; margin-top: 56px; }
 }
 .contact { margin-top: 96px; border-bottom: var(--line); }
 .contact__row {
